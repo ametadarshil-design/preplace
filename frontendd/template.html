@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Select Resume Template</title>
+  <link rel="stylesheet" href="temp_resume.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════
+     SELECTION PAGE
+════════════════════════════════════════════════════ -->
+<div id="selection-page">
+
+  <div class="bg-grid"></div>
+
+  <header class="sel-header">
+    <div class="sel-logo">
+      <span class="logo-mark">◈</span>
+      <span class="logo-text">ResumeForge</span>
+    </div>
+    <div class="sel-step">Choose a Template · Step 1 of 2</div>
+  </header>
+
+  <div class="sel-hero">
+    <p class="sel-eyebrow">Professional Templates</p>
+    <h1 class="sel-title">Pick your template.<br/>Make it yours.</h1>
+    <p class="sel-sub">Both templates are based on top-rated Overleaf designs used by thousands of professionals worldwide.</p>
+  </div>
+
+  <div class="templates-row">
+
+    <!-- CARD 1: DEEDY-CV -->
+    <div class="tpl-card" onclick="openEditor('deedy')">
+      <div class="tpl-badge badge-gold">Overleaf · Deedy-CV</div>
+
+      <div class="tpl-preview-wrap">
+        <div class="tpl-preview">
+          <!-- Deedy mini preview -->
+          <div class="dm-sidebar">
+            <div class="dm-name-block">
+              <div class="dm-name-line"></div>
+              <div class="dm-role-line"></div>
+            </div>
+            <div class="dm-divider"></div>
+            <div class="dm-sec-label"></div>
+            <div class="dm-info-line"></div>
+            <div class="dm-info-line w70"></div>
+            <div class="dm-info-line w85"></div>
+            <div class="dm-sec-label mt10"></div>
+            <div class="dm-skill-pill"></div>
+            <div class="dm-skill-pill w65"></div>
+            <div class="dm-skill-pill"></div>
+            <div class="dm-skill-pill w50"></div>
+          </div>
+          <div class="dm-main">
+            <div class="dm-block">
+              <div class="dm-block-head"></div>
+              <div class="dm-block-rule"></div>
+              <div class="dm-jobtitle"></div>
+              <div class="dm-jobco"></div>
+              <div class="dm-bullet-line"></div>
+              <div class="dm-bullet-line w90"></div>
+              <div class="dm-bullet-line w75"></div>
+            </div>
+            <div class="dm-block">
+              <div class="dm-block-head"></div>
+              <div class="dm-block-rule"></div>
+              <div class="dm-jobtitle"></div>
+              <div class="dm-jobco"></div>
+              <div class="dm-bullet-line w85"></div>
+              <div class="dm-bullet-line"></div>
+            </div>
+            <div class="dm-block">
+              <div class="dm-block-head"></div>
+              <div class="dm-block-rule"></div>
+              <div class="dm-jobtitle"></div>
+              <div class="dm-bullet-line w80"></div>
+              <div class="dm-bullet-line w60"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tpl-info">
+        <h3 class="tpl-name">Deedy-CV</h3>
+        <p class="tpl-desc">Two-column layout with a rich dark sidebar. Beloved by engineers and CS students. Fits maximum content elegantly.</p>
+        <div class="tpl-tags">
+          <span>Two-Column</span><span>ATS Friendly</span><span>Tech-Focused</span>
+        </div>
+        <button class="tpl-btn btn-gold">Use This Template →</button>
+      </div>
+    </div>
+
+    <!-- CARD 2: JAKE'S RESUME -->
+    <div class="tpl-card" onclick="openEditor('jake')">
+      <div class="tpl-badge badge-blue">Overleaf · Jake's Resume</div>
+
+      <div class="tpl-preview-wrap">
+        <div class="tpl-preview">
+          <!-- Jake mini preview -->
+          <div class="jk-header">
+            <div class="jk-name-line"></div>
+            <div class="jk-contact-row">
+              <div class="jk-c"></div><div class="jk-dot"></div>
+              <div class="jk-c w50"></div><div class="jk-dot"></div>
+              <div class="jk-c"></div>
+            </div>
+          </div>
+          <div class="jk-section">
+            <div class="jk-head-row"><div class="jk-sec-title"></div><div class="jk-rule"></div></div>
+            <div class="jk-entry">
+              <div class="jk-row"><div class="jk-bold"></div><div class="jk-date"></div></div>
+              <div class="jk-row"><div class="jk-light"></div><div class="jk-date w50"></div></div>
+              <div class="jk-brow"><div class="jk-bdot"></div><div class="jk-bline"></div></div>
+              <div class="jk-brow"><div class="jk-bdot"></div><div class="jk-bline w80"></div></div>
+            </div>
+          </div>
+          <div class="jk-section">
+            <div class="jk-head-row"><div class="jk-sec-title"></div><div class="jk-rule"></div></div>
+            <div class="jk-entry">
+              <div class="jk-row"><div class="jk-bold"></div><div class="jk-date"></div></div>
+              <div class="jk-row"><div class="jk-light w60"></div><div class="jk-date w40"></div></div>
+            </div>
+          </div>
+          <div class="jk-section">
+            <div class="jk-head-row"><div class="jk-sec-title"></div><div class="jk-rule"></div></div>
+            <div class="jk-entry">
+              <div class="jk-row"><div class="jk-bold w30"></div><div class="jk-light w60"></div></div>
+              <div class="jk-row"><div class="jk-bold w25"></div><div class="jk-light"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tpl-info">
+        <h3 class="tpl-name">Jake's Resume</h3>
+        <p class="tpl-desc">Clean single-column with bold ruled section headers. The gold standard for business, finance, and MBA candidates.</p>
+        <div class="tpl-tags">
+          <span>Single-Column</span><span>Recruiter Favorite</span><span>Business-Ready</span>
+        </div>
+        <button class="tpl-btn btn-blue">Use This Template →</button>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="sel-footer-note">◎ Both templates download as pixel-perfect PDF · Your data is saved automatically</p>
+
+</div><!-- /selection-page -->
+
+
+<!-- ═══════════════════════════════════════════════════
+     EDITOR OVERLAY
+════════════════════════════════════════════════════ -->
+<div id="editor-overlay" class="editor-hidden">
+
+  <div class="ed-topbar">
+    <button class="ed-back" onclick="closeEditor()">← Back</button>
+    <div class="ed-topbar-center">
+      <span class="ed-topbar-title" id="ed-label">Editing: Deedy-CV</span>
+      <span class="ed-autosave" id="ed-autosave">All changes appear live</span>
+    </div>
+    <div class="ed-topbar-actions">
+      <!-- <button class="ed-btn-save" onclick="saveResume()">💾 Save</button> -->
+      <button class="ed-btn-dl" onclick="downloadPDF()">⬇ Download PDF</button>
+    </div>
+  </div>
+
+  <div class="ed-body">
+
+    <!-- LEFT: FORM -->
+    <div class="ed-form">
+
+      <div class="ed-sec-label">Personal Info</div>
+
+      <div class="ed-field"><label>Full Name</label>
+        <input type="text" id="f-name" placeholder="e.g. Alex Rivera" oninput="renderResume()"/></div>
+      <div class="ed-field"><label>Job Title</label>
+        <input type="text" id="f-role" placeholder="e.g. Software Engineer" oninput="renderResume()"/></div>
+
+      <div class="ed-row2">
+        <div class="ed-field"><label>Email</label>
+          <input type="text" id="f-email" placeholder="alex@email.com" oninput="renderResume()"/></div>
+        <div class="ed-field"><label>Phone</label>
+          <input type="text" id="f-phone" placeholder="+1 555-0100" oninput="renderResume()"/></div>
+      </div>
+      <div class="ed-row2">
+        <div class="ed-field"><label>Location</label>
+          <input type="text" id="f-location" placeholder="San Francisco, CA" oninput="renderResume()"/></div>
+        <div class="ed-field"><label>Website / Portfolio</label>
+          <input type="text" id="f-website" placeholder="yoursite.com" oninput="renderResume()"/></div>
+      </div>
+      <div class="ed-row2">
+        <div class="ed-field"><label>LinkedIn</label>
+          <input type="text" id="f-linkedin" placeholder="linkedin.com/in/alex" oninput="renderResume()"/></div>
+        <div class="ed-field"><label>GitHub</label>
+          <input type="text" id="f-github" placeholder="github.com/alex" oninput="renderResume()"/></div>
+      </div>
+      <div class="ed-field"><label>Professional Summary</label>
+        <textarea id="f-summary" rows="3" placeholder="A brief professional summary..." oninput="renderResume()"></textarea></div>
+
+      <div class="ed-sec-label">
+        Experience
+        <button class="ed-add" onclick="addExperience()">+ Add</button>
+      </div>
+      <div id="exp-list"></div>
+
+      <div class="ed-sec-label">
+        Education
+        <button class="ed-add" onclick="addEducation()">+ Add</button>
+      </div>
+      <div id="edu-list"></div>
+
+      <div class="ed-sec-label">
+        Projects
+        <button class="ed-add" onclick="addProject()">+ Add</button>
+      </div>
+      <div id="proj-list"></div>
+
+      <div class="ed-sec-label">Skills</div>
+      <div class="ed-field"><label>Technical Skills <span class="ed-hint">(comma-separated)</span></label>
+        <input type="text" id="f-skills-tech" placeholder="JavaScript, React, Python, SQL" oninput="renderResume()"/></div>
+      <div class="ed-field"><label>Tools / Other <span class="ed-hint">(comma-separated)</span></label>
+        <input type="text" id="f-skills-other" placeholder="Git, Figma, Agile, Leadership" oninput="renderResume()"/></div>
+
+    </div><!-- /ed-form -->
+
+    <!-- RIGHT: LIVE PREVIEW -->
+    <div class="ed-preview">
+      <div class="ed-preview-label">Live Preview</div>
+      <div class="ed-preview-scroll">
+        <div id="resume-paper"></div>
+      </div>
+    </div>
+
+  </div><!-- /ed-body -->
+
+</div><!-- /editor-overlay -->
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="temp_resume.js"></script>
+</body>
+</html>

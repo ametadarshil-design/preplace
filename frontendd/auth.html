@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login | PlacementPrep</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+</head>
+
+
+<body>
+
+
+<!-- Navbar -->
+
+<nav class="navbar">
+
+<div class="logo">PlacementPrep</div>
+
+<ul class="nav-links">
+
+<li><a href="index.html">Home</a></li>
+<li><a href="index.html#features">Features</a></li>
+<li><a href="index.html#how">How It Works</a></li>
+<li><a href="auth.html" class="register-btn">Login / Register</a></li>
+
+</ul>
+
+</nav>
+
+
+
+<!-- Authentication Section -->
+
+<section class="auth-wrapper">
+
+<div class="auth-container">
+
+
+<!-- LEFT INFO PANEL -->
+
+<div class="auth-info">
+
+<h2>Welcome to PlacementPrep</h2>
+
+<p>
+Your companion for campus placement preparation.
+Build a professional resume, practice aptitude,
+and discover companies that match your profile.
+</p>
+
+<ul>
+
+<li>📄 Resume Builder</li>
+<li>🧠 Aptitude Practice</li>
+<li>🏢 Company Recommendations</li>
+<li>📊 Skill Improvement</li>
+
+</ul>
+
+</div>
+
+
+
+<!-- RIGHT FORM PANEL -->
+
+<div class="auth-form">
+
+
+<div class="auth-toggle">
+
+<button id="loginTab" class="active">Login</button>
+
+<button id="registerTab">Register</button>
+
+</div>
+
+
+
+<!-- LOGIN FORM -->
+<!-- ↓ CHANGED: removed action, added novalidate so we handle submit ourselves -->
+<form id="loginForm" class="active" onsubmit="return false">
+
+  <!-- ↓ CHANGED: added id="loginEmail" -->
+  <input type="email" id="loginEmail" placeholder="Email Address" required>
+
+  <div class="password-field">
+    <input type="password" id="loginPassword" placeholder="Password" required>
+    <span onclick="togglePassword('loginPassword')">👁</span>
+  </div>
+
+  <!-- ↓ CHANGED: added id="loginBtn" and type="button" so form doesn't reload page -->
+  <button type="button" id="loginBtn" class="btn-primary full-btn">Login</button>
+
+  <p class="switch-text">
+    Don't have an account?
+    <span id="switchToRegister">Register</span>
+  </p>
+
+</form>
+
+
+
+<!-- REGISTER FORM -->
+<!-- ↓ CHANGED: added onsubmit="return false" -->
+<form id="registerForm" onsubmit="return false">
+
+  <!-- ↓ CHANGED: added id="registerName" -->
+  <input type="text" id="registerName" placeholder="Full Name" required>
+
+  <!-- ↓ CHANGED: added id="registerEmail" -->
+  <input type="email" id="registerEmail" placeholder="Email Address" required>
+
+  <div class="password-field">
+    <input type="password" id="registerPassword" placeholder="Create Password" required onkeyup="checkPasswordStrength()">
+    <span onclick="togglePassword('registerPassword')">👁</span>
+  </div>
+  <div id="password-strength"></div>
+
+  <!-- ↓ CHANGED: added id="registerBranch" -->
+  <select id="registerBranch" required>
+    <option value="">Select Branch</option>
+    <option>Computer Science</option>
+    <option>Information Technology</option>
+    <option>Electronics</option>
+    <option>Mechanical</option>
+  </select>
+
+  <!-- ↓ CHANGED: added id="registerYear" -->
+  <input
+    type="number"
+    id="registerYear"
+    placeholder="Graduation Year (e.g., 2026)"
+    min="2005"
+    max="2030"
+    required>
+
+  <!-- ↓ CHANGED: added id="registerBtn" and type="button" -->
+  <button type="button" id="registerBtn" class="btn-primary full-btn">Create Account</button>
+
+  <p class="switch-text">
+    Already have an account?
+    <span id="switchToLogin">Login</span>
+  </p>
+
+</form>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<script>
+
+const loginTab         = document.getElementById("loginTab")
+const registerTab      = document.getElementById("registerTab")
+const loginForm        = document.getElementById("loginForm")
+const registerForm     = document.getElementById("registerForm")
+const switchToRegister = document.getElementById("switchToRegister")
+const switchToLogin    = document.getElementById("switchToLogin")
+
+loginTab.onclick         = showLogin
+registerTab.onclick      = showRegister
+switchToRegister.onclick = showRegister
+switchToLogin.onclick    = showLogin
+
+/* ─── SHOW / HIDE TABS ───────────────────────────── */
+function showLogin() {
+  loginForm.classList.add("active")
+  registerForm.classList.remove("active")
+  loginTab.classList.add("active")
+  registerTab.classList.remove("active")
+}
+
+function showRegister() {
+  registerForm.classList.add("active")
+  loginForm.classList.remove("active")
+  registerTab.classList.add("active")
+  loginTab.classList.remove("active")
+}
+
+/* ─── TOGGLE PASSWORD VISIBILITY ────────────────── */
+function togglePassword(id) {
+  let input = document.getElementById(id)
+  input.type = input.type === "password" ? "text" : "password"
+}
+
+/* ─── PASSWORD STRENGTH CHECKER ─────────────────── */
+function checkPasswordStrength() {
+  let password     = document.getElementById("registerPassword").value
+  let strengthText = document.getElementById("password-strength")
+  let strength     = 0
+
+  if (password.length >= 6)                                strength++
+  if (password.match(/[A-Z]/) || password.match(/[a-z]/)) strength++
+  if (password.match(/[0-9]/))                             strength++
+  if (password.match(/[@$!%*?&]/))                         strength++
+
+  if (password.length === 0) {
+    strengthText.innerHTML = ""
+  } else if (strength <= 1) {
+    strengthText.innerHTML = "Weak Password"
+    strengthText.className = "weak"
+  } else if (strength === 2 || strength === 3) {
+    strengthText.innerHTML = "Medium Password"
+    strengthText.className = "medium"
+  } else {
+    strengthText.innerHTML = "Strong Password"
+    strengthText.className = "strong"
+  }
+}
+
+/* ─── LOGIN ──────────────────────────────────────── */
+document.getElementById("loginBtn").addEventListener("click", async () => {
+
+  const email    = document.getElementById("loginEmail").value.trim()
+  const password = document.getElementById("loginPassword").value.trim()
+
+  if (!email || !password) {
+    alert("Please enter email and password")
+    return
+  }
+
+  try {
+    const res = await fetch("http://localhost:5000/login", {
+      method: "POST",
+      credentials: "include",               // ← saves session cookie in browser
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password })
+    })
+
+    const data = await res.json()
+
+    if (data.message === "Login successful") {
+      alert("Welcome " + data.user.name + "! 👋")
+      window.location.href = "resume.html"  // ← change to your actual resume page name
+    } else {
+      alert(data.message)                   // "User not found" or "Wrong password"
+    }
+
+  } catch (err) {
+    console.error("Login error:", err)
+    alert("Cannot reach server. Make sure node server.js is running.")
+  }
+
+})
+
+/* ─── REGISTER ───────────────────────────────────── */
+document.getElementById("registerBtn").addEventListener("click", async () => {
+
+  const name            = document.getElementById("registerName").value.trim()
+  const email           = document.getElementById("registerEmail").value.trim()
+  const password        = document.getElementById("registerPassword").value.trim()
+  const branch          = document.getElementById("registerBranch").value.trim()
+  const graduation_year = document.getElementById("registerYear").value.trim()
+
+  if (!name || !email || !password || !branch || !graduation_year) {
+    alert("Please fill all fields")
+    return
+  }
+
+  try {
+    const res = await fetch("http://localhost:5000/register", {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, email, password, branch, graduation_year })
+    })
+
+    const data = await res.json()
+
+    if (data.message === "User Registered Successfully ✅") {
+      alert("Account created! Please log in now.")
+      showLogin()                           // switch to login tab
+    } else {
+      alert(data.message)
+    }
+
+  } catch (err) {
+    console.error("Register error:", err)
+    alert("Cannot reach server. Make sure node server.js is running.")
+  }
+
+})
+
+</script>
+
+
+</body>
+</html>

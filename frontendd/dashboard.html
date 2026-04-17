@@ -1,0 +1,274 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard â€” PrepPlace</title>
+  <meta name="description" content="Track your placement preparation progress on PrepPlace dashboard." />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="cursor.css" />
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div id="cursor-dot"  aria-hidden="true"></div>
+<div id="cursor-ring" aria-hidden="true"></div>
+
+<div class="dashboard-container app-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="sidebar-brand-name">PrepPlace</span>
+      <span class="sidebar-brand-tag">Your placement companion</span>
+    </div>
+
+    <div class="sidebar-section">Navigation</div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="active">
+        <span class="nav-icon"></span> Dashboard
+      </a>
+      <a href="profile.html">
+        <span class="nav-icon"></span> Profile
+      </a>
+      <a href="resume.html">
+        <span class="nav-icon"></span> Resume
+      </a>
+      <a href="quiz.html">
+        <span class="nav-icon"></span> Quiz / Assessment
+      </a>
+    </nav>
+
+    <div class="sidebar-tip">
+      <strong> Daily Tip</strong>
+      Even a small step today brings you closer to your goal. Stay consistent.
+    </div>
+  </aside>
+
+  <!-- â”€â”€ Main Content  -->
+  <main class="main-content">
+
+    <!-- Welcome Banner -->
+    <div class="welcome-banner fade-in-up">
+      <div>
+        <h1 id="welcomeText">Welcome back ‹</h1>
+        <p>Here's a quick look at your preparation journey today.</p>
+      </div>
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        Active Today
+      </div>
+    </div>
+
+    <!-- Stat Cards -->
+    <section class="stat-row">
+      <div class="stat-card fade-in-up fade-in-up-1">
+        <div class="stat-card-label">Profile Completion</div>
+        <div class="stat-card-value" id="profilePct">â€”</div>
+        <div class="stat-card-sub">Based on your domain progress</div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="profileProgress"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-card fade-in-up fade-in-up-2">
+        <div class="stat-card-label">Latest Quiz Score</div>
+        <div class="stat-card-value" id="latestScore"></div>
+        <div class="stat-card-sub" id="latestScoreSub">Take a quiz to see your score here</div>
+        <span class="stat-card-badge badge-brand" id="latestScoreBadge"></span>
+      </div>
+
+      <div class="stat-card fade-in-up fade-in-up-3">
+        <div class="stat-card-label">Resume Status</div>
+        <div class="stat-card-value" id="resumeStatus"></div>
+        <div class="stat-card-sub" id="resumeStatusSub">Upload your resume to get started</div>
+        <span class="stat-card-badge" id="resumeBadge"></span>
+      </div>
+
+      <div class="stat-card fade-in-up fade-in-up-4">
+        <div class="stat-card-label">Focus Area</div>
+        <div class="stat-card-value" style="font-size:1.1rem;line-height:1.4;" id="focusArea"></div>
+        <div class="stat-card-sub">Based on your weakest quiz category</div>
+      </div>
+    </section>
+
+    <!-- Content Grid -->
+    <div class="content-grid">
+
+      <!-- Left Column -->
+      <div class="col-left">
+
+        <!-- Profile Status Panel -->
+        <div class="card fade-in-up">
+          <div class="card-header">
+            <span class="card-title">Profile Checklist</span>
+            <a href="profile.html" class="card-link">Complete </a>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="status-item">
+              <div class="status-item-text">
+                <h4>Basic Information</h4>
+                <p>Name, email, course and graduation details</p>
+              </div>
+              <span class="badge badge-success">Done</span>
+            </div>
+            <div class="status-item">
+              <div class="status-item-text">
+                <h4>Skills Section</h4>
+                <p>Add tools and frameworks to strengthen your profile</p>
+              </div>
+              <span class="badge badge-warning">In Progress</span>
+            </div>
+            <div class="status-item">
+              <div class="status-item-text">
+                <h4>Projects &amp; Achievements</h4>
+                <p>This section is missing  add it to impress recruiters</p>
+              </div>
+              <span class="badge badge-error">Pending</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resume Upload Panel -->
+        <div class="card fade-in-up">
+          <div class="card-header">
+            <span class="card-title">Resume Upload</span>
+            <a href="resume.html" class="card-link">View Tips </a>
+          </div>
+
+          <div class="drop-zone" id="dashDropZone">
+            <span class="drop-zone-icon"></span>
+            <h3>Upload your latest resume</h3>
+            <p>Keep it updated so we can suggest better skills and opportunities for you.</p>
+            <input type="file" id="resumeUpload" hidden accept=".pdf,.doc,.docx" />
+            <label for="resumeUpload" class="upload-label">
+              Choose File
+            </label>
+            <div class="drop-zone-note" id="dashFileNote">Accepted: PDF, DOC,  Max 5MB</div>
+          </div>
+        </div>
+
+        <!-- Skill Suggestions -->
+        <div class="card fade-in-up">
+          <div class="card-header">
+            <span class="card-title">Skill Suggestions</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div class="list-item">
+              <div class="list-item-icon"></div>
+              <div class="list-item-body">
+                <h4>JavaScript <span class="badge badge-error" style="margin-left:8px;">High Priority</span></h4>
+                <p>Since your profile includes HTML and CSS, JS is the next natural step for interactive projects.</p>
+              </div>
+            </div>
+            <div class="list-item">
+              <div class="list-item-icon"></div>
+              <div class="list-item-body">
+                <h4>React.js <span class="badge badge-brand" style="margin-left:8px;">Recommended</span></h4>
+                <p>Most frontend roles in 2025 require React knowledge.</p>
+              </div>
+            </div>
+            <div class="list-item">
+              <div class="list-item-icon"></div>
+              <div class="list-item-body">
+                <h4>SQL / Databases <span class="badge badge-brand" style="margin-left:8px;">Recommended</span></h4>
+                <p>Database knowledge makes your projects complete and shows backend understanding.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Column -->
+      <div class="col-right">
+
+        <!-- Quiz Performance -->
+        <div class="card fade-in-up">
+          <div class="card-header">
+            <span class="card-title">Quiz Performance</span>
+            <a href="quiz.html" class="card-link">Take Quiz â†’</a>
+          </div>
+
+          <div id="quizScorePanel" class="score-panel">
+            <div class="score-circle-wrap">
+              <div class="score-circle">
+                <svg viewBox="0 0 120 120" width="120" height="120">
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="#e2e8f0" stroke-width="10"/>
+                  <circle id="dashScoreRing" cx="60" cy="60" r="50" fill="none"
+                    stroke="#4f46e5" stroke-width="10" stroke-linecap="round"
+                    stroke-dasharray="314" stroke-dashoffset="314"
+                    style="transition:stroke-dashoffset 1.2s cubic-bezier(0.4,0,0.2,1)"/>
+                </svg>
+                <div class="score-circle-label">
+                  <span class="score-circle-pct" id="dashScorePct"></span>
+                  <span class="score-circle-sub">Score</span>
+                </div>
+              </div>
+            </div>
+            <div class="score-breakdown-list" id="quizBreakdown">
+              <div style="font-size:0.8125rem;color:var(--text-muted);text-align:center;padding:12px 0;">
+                Take a quiz first to see your breakdown here.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Friendly Suggestion -->
+        <div class="card fade-in-up">
+          <div class="card-header">
+            <span class="card-title">Friendly Suggestion</span>
+          </div>
+          <div style="font-size:0.875rem;color:var(--text-secondary);line-height:1.75;margin-bottom:16px;">
+            You're doing well in reasoning sections. To improve your overall placement readiness, try focusing
+            on <strong style="color:var(--text-primary);">JavaScript practice</strong> and
+            <strong style="color:var(--text-primary);">project building</strong>.
+          </div>
+          <a href="quiz.html" class="btn btn-primary">View Learning Plan</a>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="card fade-in-up">
+          <div class="card-header">
+            <span class="card-title">Quick Actions</span>
+          </div>
+          <div class="action-grid">
+            <a href="profile.html" class="action-btn">
+              <span class="action-btn-icon"></span> Update Profile
+            </a>
+            <a href="resume.html" class="action-btn">
+              <span class="action-btn-icon"></span> Upload Resume
+            </a>
+            <a href="quiz.html" class="action-btn">
+              <span class="action-btn-icon"></span> Start Mock Quiz
+            </a>
+            <a href="quiz.html" class="action-btn">
+              <span class="action-btn-icon"></span> View Suggestions
+            </a>
+          </div>
+        </div>
+
+        <!-- Motivation -->
+        <div class="motivation-card fade-in-up">
+          <h2>Keep Going </h2>
+          <p>
+            Your progress doesn't have to be perfect to be meaningful.
+            Stay consistent, keep learning, and let each small improvement build your confidence.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="dashboard.js"></script>
+<script src="cursor.js"></script>
+<script src="premium-ui.js"></script>
+</body>
+</html>
+

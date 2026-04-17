@@ -1,0 +1,645 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PrepPlace </title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="cursor.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- Custom cursor -->
+<div id="cursor-dot"  aria-hidden="true"></div>
+<div id="cursor-ring" aria-hidden="true"></div>
+
+    <!-- Navigation Bar -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+            PrepPlace
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how">How It Works</a></li>
+            <li><a href="#" class="register-btn" onclick="openModal()">Login/Register</a></li>
+        </ul>
+
+    </nav>
+
+
+
+    <!-- Hero Section -->
+
+    <section class="hero">
+
+        <div class="hero-container">
+
+            <div class="hero-text">
+
+                <h1>Prepare for Placements the Smart Way</h1>
+
+                <p>
+                    A simple platform to help students prepare for campus placements.
+                    Build your resume, test your skills with aptitude quizzes,
+                    and discover companies that match your abilities.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#" class="btn-primary">Get Started</a>
+                    <a href="#" class="btn-secondary">Learn More</a>
+                </div>
+
+            </div>
+
+
+            <div class="hero-image">
+
+                <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="students preparing">
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- Stats Section -->
+
+    <!-- <section class="stats">
+
+<div class="stat">
+<h2>5000+</h2>
+<p>Students Prepared</p>
+</div>
+
+<div class="stat">
+<h2>200+</h2>
+<p>Companies Listed</p>
+</div>
+
+<div class="stat">
+<h2>10K+</h2>
+<p>Aptitude Questions</p>
+</div>
+
+</section> -->
+
+
+
+    <!-- Features Section -->
+
+    <section id="features" class="features">
+
+        <div class="section-label">Features</div>
+        <h2>Designed for Your Placement Success</h2>
+
+        <div class="feature-container">
+
+
+            <div class="feature-card">
+                <i class="fa-solid fa-user-graduate feature-icon"></i>
+                <h3>Student Profile</h3>
+                <p>
+                    Create your profile and add your academic details,
+                    technical skills, and interests so the platform can guide
+                    you towards the right opportunities.
+                </p>
+            </div>
+
+
+            <div class="feature-card">
+                <i class="fa-solid fa-file-lines feature-icon"></i>
+                <h3>Resume Builder</h3>
+                <p>
+                    Build a professional resume easily or upload your
+                    existing resume to keep everything organized
+                    in one place.
+                </p>
+            </div>
+
+
+            <div class="feature-card">
+                <i class="fa-solid fa-brain feature-icon"></i>
+                <h3>Aptitude Practice</h3>
+                <p>
+                    Practice aptitude questions regularly and track your
+                    performance to understand where you need improvement.
+                </p>
+            </div>
+
+
+            <div class="feature-card">
+                <i class="fa-solid fa-building feature-icon"></i>
+                <h3>Company Suggestions</h3>
+                <p>
+                    Based on your skills and profile, get suggestions for
+                    companies and roles that might suit you best.
+                </p>
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- How it Works -->
+
+    <section id="how" class="how-it-works">
+
+        <h2>How It Works</h2>
+
+        <div class="steps">
+
+            <div class="step">
+                <h3>1. Create Your Profile</h3>
+                <p>Register and tell us about your skills, interests and academic background.</p>
+            </div>
+
+            <div class="step">
+                <h3>2. Upload or Build Resume</h3>
+                <p>Create a clean resume or upload your existing one.</p>
+            </div>
+
+            <div class="step">
+                <h3>3. Practice Aptitude</h3>
+                <p>Take quizzes and strengthen your problem solving ability.</p>
+            </div>
+
+            <div class="step">
+                <h3>4. Discover Opportunities</h3>
+                <p>Explore company suggestions and prepare for interviews confidently.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- Call To Action -->
+
+    <section class="cta">
+
+        <h2>Start Your Placement Preparation Today</h2>
+
+        <p>
+            Take small steps every day towards your dream job.
+            Build your profile and start practicing now.
+        </p>
+
+        <a href="#" class="btn-primary">Create Your Account</a>
+
+    </section>
+
+
+
+    <!-- Footer -->
+
+    <!-- <footer class="footer">
+
+<div class="footer-content">
+
+<div class="footer-logo">
+<i class="fa-solid fa-graduation-cap"></i>
+PlacementPrep
+</div>
+
+<p>Helping students prepare for campus placements efficiently.</p>
+
+<div class="footer-links">
+<a href="#">Privacy Policy</a>
+<a href="#">Contact</a>
+<a href="#">Support</a>
+</div>
+
+</div>
+
+<p class="copyright">
+Â© 2026 PlacementPrep Portal
+</p>-->
+
+
+    <!-- AUTH MODAL -->
+
+    <div id="authModal" class="modal">
+
+        <div class="modal-content">
+
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+
+            <div class="auth-container">
+
+                <!-- LEFT PANEL -->
+                <div class="auth-info">
+                    <h2>Welcome to PlacementPrep</h2>
+                    <p>
+                        Build your resume, practice aptitude,
+                        and discover companies that match your profile.
+                    </p>
+
+                    <ul>
+                        <li>ðŸ“„ Resume Builder</li>
+                        <li>ðŸ§  Aptitude Practice</li>
+                        <li>ðŸ¢ Company Recommendations</li>
+                        <li>ðŸ“Š Skill Improvement</li>
+                    </ul>
+                </div>
+
+                <!-- RIGHT PANEL -->
+                <div class="auth-form">
+
+                    <div class="auth-toggle">
+                        <button id="loginTab" class="active">Login</button>
+                        <button id="registerTab">Register</button>
+                    </div>
+
+                    <!-- LOGIN -->
+                    <form id="loginForm" class="active">
+                        <p id="loginMsg" class="form-msg"></p>
+                        <input type="email" placeholder="Email Address" required>
+
+                        <div class="password-field">
+                            <input type="password" id="loginPassword" placeholder="Password" required>
+                            <span onclick="togglePassword('loginPassword')">ðŸ‘</span>
+                        </div>
+                        <p class="switch-text">
+                            <span onclick="showForgot()">Forgot Password?</span>
+                        </p>
+                        <button type="button" onclick="loginUser()" class="btn-primary full-btn">
+                            Login
+                        </button>
+
+                        <p class="switch-text">
+                            Don't have an account?
+                            <span id="switchToRegister">Register</span>
+                        </p>
+
+                    </form>
+
+                    <!-- REGISTER -->
+                    <form id="registerForm">
+                        <p id="registerMsg" class="form-msg"></p>
+                        <input type="text" placeholder="Full Name" required>
+                        <input type="email" placeholder="Email Address" required>
+
+                        <div class="password-field">
+                            <input type="password" id="registerPassword" placeholder="Create Password" required
+                                onkeyup="checkPasswordStrength()">
+                            <span onclick="togglePassword('registerPassword')">ðŸ‘</span>
+                        </div>
+
+                        <div id="password-strength"></div>
+
+                        <select required>
+                            <option value="">Select Branch</option>
+                            <option>Computer Science</option>
+                            <option>IT</option>
+                            <option>Electronics</option>
+                            <option>Mechanical</option>
+                        </select>
+
+                        <input type="number" placeholder="Graduation Year (e.g., 2026)" min="2005" max="2035" required>
+
+                        <button type="button" onclick="registerUser()" class="btn-primary full-btn">
+                            Create Account
+                        </button>
+
+                        <p class="switch-text">
+                            Already have an account?
+                            <span id="switchToLogin">Login</span>
+                        </p>
+
+                    </form>
+                    <!-- FORGOT PASSWORD -->
+
+                    <form id="forgotForm">
+
+                        <input type="email" placeholder="Enter your email" required>
+
+                        <input type="password" id="newPassword" placeholder="Enter new password" required>
+
+                        <div id="reset-strength"></div>
+
+                        <p id="resetMsg" class="form-msg"></p>
+
+                        <button type="button" onclick="resetPassword()" class="btn-primary full-btn">
+                            Reset Password
+                        </button>
+
+                        <p class="switch-text">
+                            Back to <span onclick="showLogin()">Login</span>
+                        </p>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- </footer> -->
+
+    <footer class="footer">
+
+        <p>Â© 2026 PlacementPrep Portal | Built for students preparing for placements</p>
+
+    </footer>
+
+    <script>
+        //login user
+       async function loginUser() {
+
+            const form = document.getElementById("loginForm")
+
+            const emailInput = form.querySelector('input[type="email"]')
+            const passwordInput = document.getElementById("loginPassword") // âœ… FIXED
+
+            const msg = document.getElementById("loginMsg")
+
+            msg.innerText = ""
+
+            if (!emailInput || !passwordInput) {
+                console.log("Form inputs missing âŒ")
+                return
+            }
+
+            const email = emailInput.value.trim()
+            const password = passwordInput.value.trim()
+
+            if (email === "" || password === "") {
+                msg.innerText = "Please fill all fields"
+                return
+            }
+
+            try {
+
+                const response = await fetch("http://localhost:5000/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ email, password })
+                })
+
+                const data = await response.json()
+
+                if (!response.ok) {
+                    msg.innerText = data.message
+                    return
+                }
+
+                localStorage.setItem("user", JSON.stringify(data.user))
+                window.location.href = "page.html"
+
+            } catch (err) {
+                msg.innerText = "Server error"
+            }
+
+        }
+        /* Modal */
+
+        function openModal() {
+
+            document.getElementById("authModal").style.display = "flex"
+
+            // Reset all forms
+            document.getElementById("loginForm").reset()
+            document.getElementById("registerForm").reset()
+            document.getElementById("forgotForm").reset()
+
+            // Clear messages
+            document.getElementById("password-strength").innerHTML = ""
+
+            const msg1 = document.getElementById("loginMsg")
+            if (msg1) msg1.innerText = ""
+
+            const msg2 = document.getElementById("registerMsg")
+            if (msg2) msg2.innerText = ""
+
+            const msg3 = document.getElementById("resetMsg")
+            if (msg3) msg3.innerText = ""
+
+            // Default view
+            showLogin()
+        }
+
+        function closeModal() {
+
+            document.getElementById("authModal").style.display = "none"
+
+            document.getElementById("loginForm").reset()
+            document.getElementById("registerForm").reset()
+
+            document.getElementById("password-strength").innerHTML = ""
+        }
+
+        /* Wait until page loads */
+
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const loginTab = document.getElementById("loginTab")
+            const registerTab = document.getElementById("registerTab")
+
+            const loginForm = document.getElementById("loginForm")
+            const registerForm = document.getElementById("registerForm")
+
+            const switchToRegister = document.getElementById("switchToRegister")
+            const switchToLogin = document.getElementById("switchToLogin")
+
+            if (loginTab) {
+
+                loginTab.onclick = showLogin
+                registerTab.onclick = showRegister
+                switchToRegister.onclick = showRegister
+                switchToLogin.onclick = showLogin
+
+            }
+
+        })
+
+        /* Toggle */
+
+        function showLogin() {
+
+            document.getElementById("loginForm").classList.add("active")
+            document.getElementById("registerForm").classList.remove("active")
+
+            document.getElementById("forgotForm").style.display = "none"
+
+            document.getElementById("loginTab").classList.add("active")
+            document.getElementById("registerTab").classList.remove("active")
+        }
+
+        function showRegister() {
+            document.getElementById("registerForm").classList.add("active")
+            document.getElementById("loginForm").classList.remove("active")
+            document.getElementById("registerTab").classList.add("active")
+            document.getElementById("loginTab").classList.remove("active")
+        }
+        function showForgot() {
+
+            // Hide other forms
+            document.getElementById("loginForm").classList.remove("active")
+            document.getElementById("registerForm").classList.remove("active")
+
+            // Show forgot form
+            const forgotForm = document.getElementById("forgotForm")
+            forgotForm.style.display = "flex"
+
+            // âœ… RESET FORM
+            forgotForm.reset()
+
+            // âœ… Clear any message
+            document.getElementById("resetMsg").innerText = ""
+
+        }
+        /* Password Toggle */
+
+        function togglePassword(id) {
+            let input = document.getElementById(id)
+            input.type = input.type === "password" ? "text" : "password"
+        }
+
+        /* Password Strength */
+
+        function checkPasswordStrength() {
+
+            let password = document.getElementById("registerPassword").value
+            let strengthText = document.getElementById("password-strength")
+
+            let strength = 0
+
+            if (password.length >= 6) strength++
+            if (/[a-zA-Z]/.test(password)) strength++
+            if (/[0-9]/.test(password)) strength++
+            if (/[@$!%*?&]/.test(password)) strength++
+
+            if (password.length === 0) {
+                strengthText.innerHTML = ""
+            }
+            else if (strength <= 1) {
+                strengthText.innerHTML = "Weak Password"
+                strengthText.className = "weak"
+            }
+            else if (strength <= 3) {
+                strengthText.innerHTML = "Medium Password"
+                strengthText.className = "medium"
+            }
+            else {
+                strengthText.innerHTML = "Strong Password"
+                strengthText.className = "strong"
+            }
+        }
+
+        // Reset password
+        async function resetPassword() {
+
+            const email = document.querySelector('#forgotForm input[type="email"]').value
+            const newPassword = document.getElementById("newPassword").value
+
+            const response = await fetch("http://localhost:5000/reset-password", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    email,
+                    newPassword
+                })
+            })
+
+            const data = await response.json()
+
+            if (response.ok) {
+
+                // âœ… Clean reset
+                document.getElementById("forgotForm").reset()
+
+                // âœ… Show simple alert
+                alert("Password updated successfully âœ…")
+
+                // âœ… Go back to login
+                showLogin()
+
+            } else {
+                alert(data.message)
+            }
+
+        }
+
+        /* Register API */
+        async function registerUser() {
+
+            const form = document.getElementById("registerForm")
+
+            const name = form.querySelector('input[type="text"]').value.trim()
+            const email = form.querySelector('input[type="email"]').value.trim()
+            const password = document.getElementById("registerPassword").value.trim()
+            const branch = form.querySelector('select').value
+            const graduation_year = form.querySelector('input[type="number"]').value
+
+            const msg = document.getElementById("registerMsg")
+
+            msg.innerText = ""
+
+            // âœ… VALIDATION
+            if (!name || !email || !password || !branch || !graduation_year) {
+                msg.innerText = "Please fill all fields"
+                return
+            }
+
+            if (password.length < 6) {
+                msg.innerText = "Password must be at least 6 characters"
+                return
+            }
+
+            const response = await fetch("http://localhost:5000/register", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    name,
+                    email,
+                    password,
+                    branch,
+                    graduation_year
+                })
+            })
+
+            const data = await response.json()
+
+            if (response.ok) {
+                alert("Account created successfully âœ…")
+                form.reset()
+                showLogin()
+            } else {
+                msg.innerText = data.message
+            }
+
+        }
+    </script>
+
+<script src="cursor.js"></script>
+<script src="premium-ui.js"></script>
+</body>
+
+</html>
+

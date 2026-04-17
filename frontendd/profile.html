@@ -1,0 +1,293 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile  PrepPlace</title>
+  <meta name="description" content="Manage your placement preparation profile on PrepPlace." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="profile.css" />
+</head>
+<body>
+
+
+<div id="cursor-dot"  aria-hidden="true"></div>
+<div id="cursor-ring" aria-hidden="true"></div>
+
+
+<div class="app-layout" id="appLayout">
+
+  <!-- Sidebar  -->
+  <aside class="sidebar" role="navigation" aria-label="Main navigation">
+    <div class="sidebar-brand">
+      <span class="sidebar-brand-name">PrepPlace</span>
+      <span class="sidebar-brand-tag">Your placement companion</span>
+    </div>
+
+    <div class="sidebar-section">Navigation</div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-link" data-cursor="hover">
+        <span class="nav-icon" aria-hidden="true"></span> Dashboard
+      </a>
+      <a href="profile.html" class="nav-link active" data-cursor="hover" aria-current="page">
+        <span class="nav-icon" aria-hidden="true"></span> Profile
+      </a>
+      <a href="resume.html" class="nav-link" data-cursor="hover">
+        <span class="nav-icon" aria-hidden="true"></span> Resume
+      </a>
+      <a href="quiz.html" class="nav-link" data-cursor="hover">
+        <span class="nav-icon" aria-hidden="true"></span> Quiz / Assessment
+      </a>
+    </nav>
+
+    <div class="sidebar-tip" role="note">
+      <strong> Reminder</strong>
+      Your profile tells your story keep it honest and updated.
+    </div>
+  </aside>
+
+  <!-- Main Content  -->
+  <main class="main-content" id="mainContent">
+
+    <!-- LOADING STATE (shown while fetch runs) -->
+    <div id="stateLoading" class="state-layer" aria-live="polite" aria-label="Loading profile">
+      <div class="skeleton-hero">
+        <div class="skeleton sk-avatar"></div>
+        <div class="skeleton-lines">
+          <div class="skeleton sk-line-lg"></div>
+          <div class="skeleton sk-line-md"></div>
+          <div class="skeleton sk-line-sm"></div>
+        </div>
+      </div>
+      <div class="skeleton-grid">
+        <div class="skeleton sk-card"></div>
+        <div class="skeleton sk-card"></div>
+        <div class="skeleton sk-card"></div>
+        <div class="skeleton sk-card"></div>
+      </div>
+    </div>
+
+    <!-- ERROR STATE  -->
+    <div id="stateError" class="state-layer hidden" role="alert">
+      <div class="state-box state-box--error">
+        <div class="state-icon"></div>
+        <h2>Could not load profile</h2>
+        <p id="errorMessage">Make sure the backend server is running on port 5000.</p>
+        <button class="btn btn-primary" id="retryBtn" data-cursor="hover">Try Again</button>
+      </div>
+    </div>
+
+    <!-- EMPTY STATE (no profile saved yet) -->
+    <div id="stateEmpty" class="state-layer hidden" role="status">
+      <div class="state-box">
+        <div class="state-icon"></div>
+        <h2>No profile yet</h2>
+        <p>You haven't saved your profile. Fill it in to let recruiters know you.</p>
+        <button class="btn btn-primary" id="emptyEditBtn" data-cursor="hover">
+          Create My Profile
+        </button>
+      </div>
+    </div>
+
+    <!-- PROFILE CONTENT (rendered by JS)  -->
+    <div id="stateProfile" class="state-layer hidden" aria-live="polite">
+
+      <!-- Hero Card -->
+      <div class="profile-hero card-pop" id="profileHero">
+        <div class="profile-hero-left">
+
+          <!-- Avatar: JS sets background-image if photo exists, else shows initial -->
+          <div class="avatar avatar-lg" id="profileAvatar"
+               role="img" aria-label="Profile photo"></div>
+
+          <div class="profile-hero-meta">
+            <h1 id="profileName"></h1>
+            <p  id="profileBio" class="hero-bio"></p>
+            <div class="profile-tags" id="profileTags">
+              <!-- Chips injected by renderProfile() -->
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="editProfileBtn" data-cursor="hover">
+            Edit Profile
+          </button>
+          <button class="btn btn-secondary" data-cursor="hover">
+            Share Profile
+          </button>
+        </div>
+      </div>
+
+      <!-- Top Grid -->
+      <div class="content-grid">
+
+        <!-- About Me -->
+        <div class="card card-pop">
+          <div class="card-header">
+            <span class="card-title">About Me</span>
+          </div>
+          <p id="aboutText" class="about-text"></p>
+        </div>
+
+        <!-- Profile Snapshot -->
+        <div class="card card-pop">
+          <div class="card-header">
+            <span class="card-title">Profile Snapshot</span>
+          </div>
+          <div class="snapshot-list">
+            <div class="snapshot-row">
+              <span>Completion</span>
+              <strong id="snapCompletion"></strong>
+            </div>
+            <div class="snapshot-row">
+              <span>Branch</span>
+              <strong id="snapBranch"></strong>
+            </div>
+            <div class="snapshot-row">
+              <span>Year</span>
+              <strong id="snapYear"></strong>
+            </div>
+            <div class="snapshot-row">
+              <span>College</span>
+              <strong id="snapCollege"></strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Details Grid -->
+      <div class="content-grid">
+
+        <!-- Left Column -->
+        <div class="col-left">
+
+          <!-- Personal Details -->
+          <div class="card card-pop">
+            <div class="card-header">
+              <span class="card-title">Personal Details</span>
+              <button class="btn btn-ghost btn-sm" id="editPersonalBtn" data-cursor="hover">
+                Update
+              </button>
+            </div>
+            <div class="info-grid">
+              <div class="info-box">
+                <div class="info-box-label">Full Name</div>
+                <div class="info-box-value" id="infoName"></div>
+              </div>
+              <div class="info-box">
+                <div class="info-box-label">Branch</div>
+                <div class="info-box-value" id="infoBranch"></div>
+              </div>
+              <div class="info-box">
+                <div class="info-box-label">Year</div>
+                <div class="info-box-value" id="infoYear"></div>
+              </div>
+              <div class="info-box">
+                <div class="info-box-label">College</div>
+                <div class="info-box-value" id="infoCollege"></div>
+              </div>
+              <div class="info-box" style="grid-column:1/-1;">
+                <div class="info-box-label">Email</div>
+                <div class="info-box-value" id="infoEmail"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Academic Timeline -->
+          <div class="card card-pop">
+            <div class="card-header">
+              <span class="card-title">Academic Details</span>
+            </div>
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="timeline-dot">
+                  <div class="timeline-dot-circle"></div>
+                  <div class="timeline-dot-line"></div>
+                </div>
+                <div class="timeline-content">
+                  <h4 id="degreeTitle">Degree</h4>
+                  <p  id="collegeName"></p>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot">
+                  <div class="timeline-dot-circle"></div>
+                  <div class="timeline-dot-line"></div>
+                </div>
+                <div class="timeline-content">
+                  <h4>Class 12th</h4>
+                  <p>Senior Secondary School</p>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot">
+                  <div class="timeline-dot-circle"></div>
+                  <div class="timeline-dot-line"></div>
+                </div>
+                <div class="timeline-content">
+                  <h4>Class 10th</h4>
+                  <p>Secondary School</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /col-left -->
+
+        <!-- Right Column -->
+        <div class="col-right">
+
+          <!-- Skills -->
+          <div class="card card-pop">
+            <div class="card-header">
+              <span class="card-title">Skills</span>
+              <button class="btn btn-ghost btn-sm" id="editSkillsBtn" data-cursor="hover">
+                Update
+              </button>
+            </div>
+
+            <!-- Technical skills: chips rendered by JS -->
+            <div class="info-box-label" style="margin-bottom:10px;">Technical</div>
+            <div class="chips-wrap" id="skillsChips">
+              <!-- Injected by renderProfile() -->
+            </div>
+
+            <div class="divider" style="margin:16px 0;"></div>
+
+            <div class="info-box-label" style="margin-bottom:10px;">
+              Progress â€” <span id="skillCount" style="color:var(--brand);">0</span> skills added
+            </div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-track">
+                <div class="progress-bar-fill" id="skillProgress"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Note -->
+          <div class="card card-pop" style="background:var(--brand-light);border-color:var(--brand-border);">
+            <div class="quick-note-title"> Quick Note</div>
+            <p class="quick-note-body">
+              A complete and honest profile makes a far stronger impression than an
+              exaggerated one. Keep it real.
+            </p>
+          </div>
+
+        </div><!-- /col-right -->
+      </div><!-- /details-grid -->
+
+    </div><!-- /#stateProfile -->
+
+  </main>
+</div><!-- /.app-layout -->
+
+
+
+<script src="profile.js"></script>
+<script src="premium-ui.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,277 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume PrepPlace</title>
+  <meta name="description" content="Upload and manage your resume on PrepPlace." />
+  <link rel="stylesheet" href="resume.css" />
+  <link rel="stylesheet" href="cursor.css" />
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div id="cursor-dot"  aria-hidden="true"></div>
+<div id="cursor-ring" aria-hidden="true"></div>
+
+<div class="resume-page app-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="sidebar-brand-name">PrepPlace</span>
+      <span class="sidebar-brand-tag">Your placement companion</span>
+    </div>
+    <div class="sidebar-section">Navigation</div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html"><span class="nav-icon"></span> Dashboard</a>
+      <a href="profile.html"><span class="nav-icon"></span> Profile</a>
+      <a href="resume.html" class="active"><span class="nav-icon"></span> Resume</a>
+      <a href="quiz.html"><span class="nav-icon"></span> Quiz / Assessment</a>
+    </nav>
+    <div class="sidebar-tip">
+      <strong> Resume Reminder</strong>
+      Your resume is often your first impression  keep it clear, honest, and updated.
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main-content">
+
+    <!-- Page Header -->
+    <div class="page-header fade-in-up">
+      <div class="page-header-left">
+        <h1>Build a resume that opens doors </h1>
+        <p>Upload your existing resume or create one step by step. Clear, honest, and updated is all it needs to be.</p>
+      </div>
+      <div class="page-header-actions">
+        <a href="template.html" class="btn btn-secondary">Create New Resume</a>
+        <button class="btn btn-primary" onclick="document.getElementById('resumeFile').click()">Upload Resume</button>
+      </div>
+    </div>
+
+    <!-- Stat Cards -->
+    <section class="stat-row fade-in-up">
+      <div class="stat-card">
+        <div class="stat-card-label">Resume Status</div>
+        <div class="stat-card-value" id="resumeStatusVal"></div>
+        <div class="stat-card-sub" id="resumeStatusSub">Upload a file to get started</div>
+        <span class="stat-card-badge" id="resumeStatusBadge"></span>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-label">Resume Score</div>
+        <div class="stat-card-value">84<span style="font-size:1rem;font-weight:500;color:var(--text-muted)">/100</span></div>
+        <div class="stat-card-sub">Right track  add stronger project details</div>
+        <span class="stat-card-badge badge-brand">Good</span>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-label">Missing Section</div>
+        <div class="stat-card-value" style="font-size:1.1rem;">Achievements</div>
+        <div class="stat-card-sub">Helps recruiters notice your efforts beyond marks</div>
+        <span class="stat-card-badge badge-amber">Action Needed</span>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-label">Quick Suggestion</div>
+        <div class="stat-card-value" style="font-size:1.1rem;">Add Keywords</div>
+        <div class="stat-card-sub">Role-specific terms like React, SQL, APIs help visibility</div>
+        <span class="stat-card-badge badge-brand">Tip</span>
+      </div>
+    </section>
+
+    <!-- Content -->
+    <div class="content-grid">
+
+      <!-- Left -->
+      <div class="col-left">
+
+        <!-- Upload Resume -->
+        <div class="card fade-in-up">
+          <div class="card-header">
+            <span class="card-title">Upload Your Resume</span>
+            <a href="#" class="card-link" id="viewResumeLink" style="display:none;">View Uploaded File </a>
+          </div>
+
+          <!-- Drop Zone -->
+          <div class="drop-zone" id="dropZone">
+            <span class="drop-zone-icon"></span>
+            <h3>Drop your resume here or choose a file</h3>
+            <p>Supported: PDF, DOC,  Max 5MB</p>
+            <input type="file" id="resumeFile" hidden accept=".pdf,.doc,.docx" />
+            <label for="resumeFile" class="btn btn-primary" id="uploadLabel">Choose File</label>
+            <div class="drop-zone-note">Tip: Name your file simply â€” <strong>Name_Resume.pdf</strong></div>
+          </div>
+
+          <!-- Upload Progress -->
+          <div class="upload-progress-wrap" id="uploadProgress">
+            <div class="upload-progress-track">
+              <div class="upload-progress-fill" id="progressFill"></div>
+            </div>
+            <div class="upload-progress-label" id="progressLabel">Uploading...</div>
+          </div>
+
+          <!-- Uploaded File Card (shown after upload) -->
+          <div id="uploadedFileCard" style="display:none;margin-top:14px;">
+            <div class="uploaded-file-card">
+              <div class="file-icon-wrap"></div>
+              <div class="file-card-body">
+                <div class="file-card-name" id="uploadedFileName"></div>
+                <div class="file-card-meta" id="uploadedFileMeta"></div>
+              </div>
+              <div class="file-card-actions">
+                <a href="#" class="btn btn-secondary btn-sm" id="viewFileBtn" target="_blank">View</a>
+                <button class="btn btn-danger btn-sm" id="deleteResumeBtn">Delete</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Create Resume -->
+        <div class="card fade-in-up">
+          <div class="card-header">
+            <span class="card-title">Create Resume</span>
+            <a href="template.html" class="card-link">Start from Template </a>
+          </div>
+          <p style="font-size:0.875rem;color:var(--text-secondary);line-height:1.7;margin-bottom:18px;">
+            Not sure where to begin? Build your resume section by section. Start simple, improve as you grow.
+          </p>
+          <div class="section-cards-grid">
+            <div class="section-card"><h4>Personal Info</h4><p>Name, phone, email, city, LinkedIn, GitHub</p></div>
+            <div class="section-card"><h4>Career Objective</h4><p>Short summary about your interests and goals</p></div>
+            <div class="section-card"><h4>Education</h4><p>Degree, college, year, CGPA or percentage</p></div>
+            <div class="section-card"><h4>Skills</h4><p>Programming, tools, databases, frameworks</p></div>
+            <div class="section-card"><h4>Projects</h4><p>Show what you built and what tech you used</p></div>
+            <div class="section-card"><h4>Achievements</h4><p>Certificates, coding, contests, positions</p></div>
+          </div>
+          <a href="template.html" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;">Start Building Resume</a>
+        </div>
+
+        <!-- Why these sections? -->
+        <div class="card fade-in-up">
+          <div class="card-header">
+            <span class="card-title">What a Good Student Resume Includes</span>
+          </div>
+          <div class="essentials-list">
+            <div class="essential-item">
+              <div class="essential-tick"></div>
+              <div><h4>Clear contact details</h4><p>Make it easy for recruiters to reach you.</p></div>
+            </div>
+            <div class="essential-item">
+              <div class="essential-tick"></div>
+              <div><h4>Relevant technical skills</h4><p>List only what you truly know and can explain.</p></div>
+            </div>
+            <div class="essential-item">
+              <div class="essential-tick"></div>
+              <div><h4>Projects with real details</h4><p>Explain what it does, your role, and the tools used.</p></div>
+            </div>
+            <div class="essential-item">
+              <div class="essential-tick"></div>
+              <div><h4>Education with correct scores</h4><p>Keep year, degree, institution, and marks accurate.</p></div>
+            </div>
+            <div class="essential-item">
+              <div class="essential-tick"></div>
+              <div><h4>Achievements or certifications</h4><p>Even small milestones reflect consistency and effort.</p></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right -->
+      <div class="col-right">
+
+        <!-- ATS Checklist -->
+        <div class="card fade-in-up">
+          <div class="card-header">
+            <span class="card-title">ATS-Friendly Checklist</span>
+          </div>
+          <div class="ats-checklist">
+            <label><input type="checkbox" checked /> Simple and readable format</label>
+            <label><input type="checkbox" checked /> Professional email address</label>
+            <label><input type="checkbox" checked /> Role-relevant keywords added</label>
+            <label><input type="checkbox" /> Projects explained clearly</label>
+            <label><input type="checkbox" /> Achievements section included</label>
+            <label><input type="checkbox" checked /> No unnecessary graphics or tables</label>
+          </div>
+        </div>
+
+        <!-- Resume Score -->
+        <div class="card fade-in-up">
+          <div class="card-header">
+            <span class="card-title">Resume Strength</span>
+          </div>
+          <div style="text-align:center;margin-bottom:20px;">
+            <div class="score-circle-wrap">
+              <div class="score-circle">
+                <svg viewBox="0 0 120 120" width="120" height="120">
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="#e2e8f0" stroke-width="10"/>
+                  <circle id="resumeScoreRing" cx="60" cy="60" r="50" fill="none"
+                    stroke="#4f46e5" stroke-width="10" stroke-linecap="round"
+                    stroke-dasharray="314" stroke-dashoffset="57"
+                    style="transform:rotate(-90deg);transform-origin:60px 60px;transition:stroke-dashoffset 1.2s ease;"/>
+                </svg>
+                <div class="score-circle-label">
+                  <span class="score-circle-pct">84%</span>
+                  <span class="score-circle-sub">Strength</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="score-rows">
+            <div class="score-metric-row">
+              <span>Formatting</span>
+              <div class="score-metric-bar"><div class="score-metric-fill" style="width:90%"></div></div>
+              <strong>90%</strong>
+            </div>
+            <div class="score-metric-row">
+              <span>Skills Match</span>
+              <div class="score-metric-bar"><div class="score-metric-fill" style="width:82%"></div></div>
+              <strong>82%</strong>
+            </div>
+            <div class="score-metric-row">
+              <span>Project Quality</span>
+              <div class="score-metric-bar"><div class="score-metric-fill" style="width:76%"></div></div>
+              <strong>76%</strong>
+            </div>
+            <div class="score-metric-row">
+              <span>Completeness</span>
+              <div class="score-metric-bar"><div class="score-metric-fill" style="width:88%"></div></div>
+              <strong>88%</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tips -->
+        <div class="card fade-in-up">
+          <div class="card-header">
+            <span class="card-title">Resume Tips</span>
+          </div>
+          <div class="tips-list">
+            <div class="tip-item">Keep your resume to one page if you're a student or fresher.</div>
+            <div class="tip-item">Mention only skills you can justify confidently in interviews.</div>
+            <div class="tip-item">Use action words: built, designed, developed, implemented.</div>
+            <div class="tip-item">Update your resume after each project or certification.</div>
+          </div>
+        </div>
+
+        <!-- Note -->
+        <div class="note-card fade-in-up">
+          <h2>A small reminder </h2>
+          <p>
+            Your resume doesn't need to look perfect on day one.
+            It just needs to reflect your growth honestly. Keep improving it, little by little.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="resume.js"></script>
+<script src="cursor.js"></script>
+<script src="premium-ui.js"></script>
+</body>
+</html>
+

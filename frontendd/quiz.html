@@ -1,0 +1,256 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quiz / Assessment PrepPlace</title>
+  <meta name="description" content="Take placement mock quizzes in Aptitude, Reasoning, and Programming." />
+  <link rel="stylesheet" href="quiz.css" />
+  <link rel="stylesheet" href="cursor.css" />
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div id="cursor-dot"  aria-hidden="true"></div>
+<div id="cursor-ring" aria-hidden="true"></div>
+
+
+<aside class="sidebar">
+  <div class="brand">
+    <span class="brand-name">PrepPlace</span>
+    <span class="brand-tagline">Your placement companion</span>
+  </div>
+  <nav class="nav-links">
+    <a href="dashboard.html"><span style="width:20px;display:inline-block;text-align:center;"></span> Dashboard</a>
+    <a href="profile.html"><span style="width:20px;display:inline-block;text-align:center;"></span> Profile</a>
+    <a href="resume.html"><span style="width:20px;display:inline-block;text-align:center;"></span> Resume</a>
+    <a href="quiz.html" class="active"><span style="width:20px;display:inline-block;text-align:center;"></span> Quiz / Assessment</a>
+  </nav>
+  <div class="quick-tip">
+    <strong> Quick Tip</strong>
+    <p>Consistency beats intensity. Even 10 questions daily matter.</p>
+  </div>
+</aside>
+
+
+<main class="main-content">
+
+  <div class="page-header">
+    <div>
+      <h1>Let's sharpen your skills </h1>
+      <p>Choose a category, challenge yourself, and track how far you've come. No pressure  just progress.</p>
+    </div>
+    <button class="btn-primary" onclick="startRandomQuiz()">Start Random Quiz</button>
+  </div>
+
+  <!-- Category Cards -->
+  <div class="quiz-cards">
+    <div class="quiz-card" >
+      <div class="card-icon"></div>
+      <h2>Aptitude</h2>
+      <p>Improve your problem-solving speed with quantitative and numerical questions.</p>
+      <div class="card-meta">
+        <span>20 min</span>
+        <span> 10 Questions</span>
+      </div>
+      <button class="btn-dark" onclick="openDifficultyModal('aptitude')">Start Quiz</button>
+    </div>
+
+    <div class="quiz-card">
+      <div class="card-icon"></div>
+      <h2>Logical Reasoning</h2>
+      <p>Test your thinking patterns, puzzles, and decision-making abilities.</p>
+      <div class="card-meta">
+        <span>20 min</span>
+        <span> 12 Questions</span>
+      </div>
+      <button class="btn-dark" onclick="openDifficultyModal('logical')">Start Quiz</button>
+    </div>
+
+    <div class="quiz-card">
+      <div class="card-icon"></div>
+      <h2>Programming Basics</h2>
+      <p>Strengthen your core programming concepts and logic for interviews.</p>
+      <div class="card-meta">
+        <span>25 min</span>
+        <span> 10 Questions</span>
+      </div>
+      <button class="btn-dark" onclick="openDifficultyModal('programming')">Start Quiz</button>
+    </div>
+  </div>
+
+  <!-- Difficulty Guide --> 
+  <!-- <div class="challenge-section">
+    <h2>Choose your challenge level</h2>
+    <p>Start easy, build confidence, and then push yourself further.</p>
+    <div class="level-cards">
+      <div class="level-card easy-level">
+        <strong>Easy</strong>
+        <span>Perfect for warming up and building basics</span>
+      </div>
+      <div class="level-card medium-level">
+        <strong>Medium</strong>
+        <span>Balanced level to test your understanding</span>
+      </div>
+      <div class="level-card hard-level">
+        <strong>Hard</strong>
+        <span>Push your limits and improve accuracy</span>
+      </div>
+    </div>
+  </div> -->
+
+  <!-- Motivational Banner -->
+  <div class="progress-banner">
+    <h3>Progress &gt; Perfection </h3>
+    <p>You don't have to get everything right today. Just keep showing up  your growth will follow.</p>
+  </div>
+
+</main>
+
+
+<div id="difficultyModal" class="modal-overlay">
+  <div class="modal-box animate-in">
+    <button class="modal-close" onclick="closeModal('difficultyModal')">âœ•</button>
+    <div class="modal-icon" id="diffModalIcon"></div>
+    <h2 id="diffModalTitle">Aptitude Quiz</h2>
+    <p id="diffModalSubtitle">Select a difficulty level to begin</p>
+
+    <div class="diff-options">
+      <div class="diff-card easy-card" onclick="selectDifficulty('easy')">
+        <span class="diff-badge-dot"></span>
+        <div class="diff-info">
+          <strong>Easy</strong>
+          <span>Foundational  build your confidence</span>
+        </div>
+        <span class="diff-time-tag">10 min</span>
+      </div>
+      <div class="diff-card moderate-card" onclick="selectDifficulty('moderate')">
+        <span class="diff-badge-dot"></span>
+        <div class="diff-info">
+          <strong>Moderate</strong>
+          <span>Mid-level  real campus-exam questions</span>
+        </div>
+        <span class="diff-time-tag">15 min</span>
+      </div>
+      <div class="diff-card hard-card" onclick="selectDifficulty('hard')">
+        <span class="diff-badge-dot"></span>
+        <div class="diff-info">
+          <strong>Hard</strong>
+          <span>Interview-grade  push your limits</span>
+        </div>
+        <span class="diff-time-tag">20 min</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div id="quizModal" class="modal-overlay">
+  <div class="quiz-box animate-in">
+
+    <!-- Top bar -->
+    <div class="quiz-topbar">
+      <div class="quiz-badges">
+        <span id="quizCatBadge" class="cat-badge">Aptitude</span>
+        <span id="quizDiffBadge" class="diff-badge-pill easy-pill">Easy</span>
+      </div>
+      <div id="timerBlock" class="timer-block">
+        <span class="timer-icon"></span>
+        <span id="timerDisplay">10:00</span>
+      </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress-wrap">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width:10%"></div>
+      </div>
+      <span class="progress-text" id="progressText">Question 1 of 10</span>
+    </div>
+
+    <!-- Question -->
+    <div class="question-area">
+      <span class="q-number" id="qNumber">Q1</span>
+      <h3 class="q-text" id="qText">Loading</h3>
+      <div class="options-grid" id="optionsGrid"></div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="quiz-nav">
+      <button class="nav-btn" id="prevBtn" onclick="prevQuestion()">Prev</button>
+      <div class="dot-nav" id="dotNav"></div>
+      <button class="nav-btn" id="nextBtn" onclick="nextQuestion()">Next </button>
+    </div>
+
+    <!-- Submit row -->
+    <div class="submit-row">
+      <span class="answered-status" id="answeredStatus">0 / 10 answered</span>
+      <button class="btn-submit" id="submitBtn" onclick="submitQuiz(false)">
+  Submit Quiz
+</button>
+    </div>
+
+  </div>
+</div>
+
+
+<div id="resultsModal" class="modal-overlay">
+  <div class="results-box animate-in">
+
+    <div class="results-top">
+      <div class="trophy" id="trophyEmoji"></div>
+      <h2 id="resultsTitle">Quiz Complete!</h2>
+      <p id="resultsSubtitle">Here's your performance breakdown</p>
+    </div>
+
+    <!-- Score ring + stats -->
+    <div class="score-row">
+      <div class="score-ring-wrap">
+        <svg viewBox="0 0 120 120" class="score-ring">
+          <circle cx="60" cy="60" r="50" class="ring-bg"/>
+          <circle cx="60" cy="60" r="50" class="ring-fill" id="ringFill"/>
+        </svg>
+        <div class="ring-label">
+          <span id="scorePercent">0%</span>
+          <small>Score</small>
+        </div>
+      </div>
+      <div class="stats-col">
+        <div class="stat-box correct-box">
+          <span></span>
+          <b id="correctNum">0</b>
+          <small>Correct</small>
+        </div>
+        <div class="stat-box wrong-box">
+          <span></span>
+          <b id="wrongNum">0</b>
+          <small>Incorrect</small>
+        </div>
+        <div class="stat-box skip-box">
+          <span>­</span>
+          <b id="skipNum">0</b>
+          <small>Skipped</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Review list -->
+    <div class="review-section">
+      <h3> Question Review</h3>
+      <div id="reviewList"></div>
+    </div>
+
+    <div class="results-btns">
+      <button class="btn-outline" onclick="retryQuiz()">Retry Quiz</button>
+      <button class="btn-primary" onclick="closeAllModals()"> New Category</button>
+    </div>
+
+  </div>
+</div>
+
+<script src="quiz.js"></script>
+<script src="cursor.js"></script>
+<script src="premium-ui.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,262 @@
+﻿/* ============================================================
+   resume.css — Resume Page: Premium v2
+   ============================================================ */
+@import url('design-system.css');
+@import url('cursor.css');
+
+.resume-page {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── Upload Progress ─────────────────────────────────────── */
+.upload-progress-wrap {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+.upload-progress-wrap.visible { display: flex; }
+
+.upload-progress-track {
+  height: 5px;
+  background: var(--surface-2);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.upload-progress-fill {
+  height: 100%;
+  background: var(var(--brand));
+  border-radius: 99px;
+  width: 0%;
+  transition: width 0.35s ease;
+}
+
+.upload-progress-label {
+  font-size: 0.75rem;
+  color: var(--text-4);
+  text-align: right;
+  font-weight: 500;
+}
+
+/* ── Uploaded File Card ──────────────────────────────────── */
+.uploaded-file-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  background: var(--green-bg);
+  border: 1px solid var(--green-border);
+  border-radius: var(--r-xl);
+  transition: box-shadow var(--normal);
+}
+
+.uploaded-file-card:hover { box-shadow: var(--shadow-green-sm); }
+
+.file-icon-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--r-md);
+  background: var(--brand-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+  border: 1px solid var(--brand-border);
+  box-shadow: var(--shadow-brand);
+}
+
+.file-card-body     { flex: 1; min-width: 0; }
+.file-card-name     { font-size: 0.875rem; font-weight: 700; color: var(--text-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 3px; }
+.file-card-meta     { font-size: 0.75rem; color: var(--text-4); }
+.file-card-actions  { display: flex; gap: 8px; flex-shrink: 0; }
+
+/* ── Resume Sections Grid ────────────────────────────────── */
+.section-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.section-card {
+  padding: 16px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-light);
+  border-radius: var(--r-lg);
+  transition: all var(--fast);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.section-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--brand-muted);
+  transition: background var(--normal);
+}
+
+.section-card:hover {
+  border-color: var(--brand-border);
+  background: var(--brand-muted);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-2);
+}
+
+.section-card:hover::before { background: var(var(--brand)); }
+
+.section-card h4 { font-size: 0.84375rem; font-weight: 700; color: var(--text-1); margin-bottom: 5px; }
+.section-card p  { font-size: 0.75rem;    color: var(--text-2); line-height: 1.6; }
+
+/* ── Essentials List ─────────────────────────────────────── */
+.essentials-list { display: flex; flex-direction: column; gap: 0; }
+
+.essential-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-light);
+  transition: padding-left var(--fast);
+}
+
+.essential-item:last-child { border-bottom: none; }
+.essential-item:hover      { padding-left: 4px; }
+
+.essential-tick {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--green-bg);
+  border: 1px solid var(--green-border);
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.essential-item h4 { font-size: 0.875rem; font-weight: 700; color: var(--text-1); margin-bottom: 4px; }
+.essential-item p  { font-size: 0.78rem;  color: var(--text-2); line-height: 1.6; }
+
+/* ── ATS Checklist ───────────────────────────────────────── */
+.ats-checklist { display: flex; flex-direction: column; gap: 8px; }
+
+.ats-checklist label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-light);
+  border-radius: var(--r-lg);
+  font-size: 0.8375rem;
+  font-weight: 500;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: all var(--fast);
+}
+
+.ats-checklist label:hover {
+  border-color: var(--brand-border);
+  background: var(--brand-muted);
+  color: var(--text-1);
+}
+
+.ats-checklist input[type="checkbox"] {
+  accent-color: var(--brand);
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+/* ── Score Metric Rows ───────────────────────────────────── */
+.score-rows { display: flex; flex-direction: column; gap: 12px; }
+
+.score-metric-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.score-metric-row span   { font-size: 0.8125rem; color: var(--text-2); white-space: nowrap; font-weight: 500; min-width: 90px; }
+.score-metric-row strong { font-size: 0.8125rem; font-weight: 800; color: var(--text-1); white-space: nowrap; min-width: 36px; text-align: right; }
+
+.score-metric-bar  { flex: 1; height: 5px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+.score-metric-fill { height: 100%; border-radius: 99px; background: var(var(--brand)); transition: width 0.9s cubic-bezier(0.4, 0, 0.2, 1); }
+
+/* ── Tips Block ──────────────────────────────────────────── */
+.tips-list { display: flex; flex-direction: column; gap: 8px; }
+
+.tip-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-light);
+  border-radius: var(--r-md);
+  font-size: 0.8125rem;
+  color: var(--text-2);
+  line-height: 1.6;
+  transition: all var(--fast);
+}
+
+.tip-item:hover {
+  background: var(--brand-muted);
+  border-color: var(--brand-border);
+  color: var(--text-1);
+}
+
+.tip-item::before {
+  content: '';
+  color: var(--brand);
+  font-weight: 900;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ── Note / Warning Card ─────────────────────────────────── */
+.note-card {
+  background: linear-gradient(135deg, var(--amber-bg) 0%, #fef9c3 100%);
+  border: 1px solid var(--amber-border);
+  border-radius: var(--r-xl);
+  padding: 20px;
+}
+
+.note-card h2 { font-size: 0.9375rem; font-weight: 800; color: var(--amber-text); margin-bottom: 8px; }
+.note-card p  { font-size: 0.8125rem; color: #92400e; line-height: 1.75; }
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .section-cards-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 860px) {
+  .resume-page { flex-direction: column; }
+
+  .sidebar {
+    position: static; width: 100%; height: auto; min-height: unset;
+    border-right: none; border-bottom: 1px solid var(--border);
+    flex-direction: row; flex-wrap: wrap; padding: 14px 16px;
+  }
+
+  .sidebar-brand  { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+  .sidebar-section { display: none; }
+  .sidebar-nav    { flex-direction: row; flex-wrap: wrap; gap: 4px; }
+  .sidebar-tip    { display: none; }
+  .sidebar-nav a::before { display: none; }
+  .content-grid  { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 520px) {
+  .section-cards-grid { grid-template-columns: 1fr; }
+  .main-content { padding: 16px; }
+}
